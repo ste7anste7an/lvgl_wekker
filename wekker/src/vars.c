@@ -147,3 +147,45 @@ void set_var_text_time(const char *value) {
     text_time[sizeof(text_time) / sizeof(char) - 1] = 0;
 }
 
+char text_alarm_level[16] = { 0 };
+
+const char *get_var_text_alarm_level() {
+    return text_alarm_level;
+}
+
+void set_var_text_alarm_level(const char *value) {
+    strncpy(text_alarm_level, value, sizeof(text_alarm_level));
+    text_alarm_level[sizeof(text_alarm_level) - 1] = 0;
+}
+
+char text_seconds[4] = { 0 };
+
+const char *get_var_text_seconds() {
+    return text_seconds;
+}
+
+void set_var_text_seconds(const char *value) {
+    strncpy(text_seconds, value, sizeof(text_seconds));
+    text_seconds[sizeof(text_seconds) - 1] = 0;
+}
+
+char snooze_symbol[4] = { 0 };
+
+const char *get_var_snooze_symbol() {
+    return snooze_symbol;
+}
+
+void set_var_snooze_symbol(const char *value) {
+    strncpy(snooze_symbol, value, sizeof(snooze_symbol));
+    snooze_symbol[sizeof(snooze_symbol) - 1] = 0;
+}
+
+bool radio_enabled;
+
+bool get_var_radio_enabled() {
+    return radio_enabled;
+}
+
+void set_var_radio_enabled(bool value) {
+    radio_enabled = value;
+}

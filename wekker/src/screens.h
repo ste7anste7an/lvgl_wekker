@@ -7,6 +7,19 @@
 extern "C" {
 #endif
 
+// Screens
+
+enum ScreensEnum {
+    _SCREEN_ID_FIRST = 1,
+    SCREEN_ID_ALARM = 1,
+    SCREEN_ID_MAIN = 2,
+    SCREEN_ID_SNOOZE = 3,
+    SCREEN_ID_SETTINGS = 4,
+    SCREEN_ID_RADIO = 5,
+    SCREEN_ID_BOOT = 6,
+    _SCREEN_ID_LAST = 6
+};
+
 typedef struct _objects_t {
     lv_obj_t *alarm;
     lv_obj_t *main;
@@ -14,9 +27,9 @@ typedef struct _objects_t {
     lv_obj_t *settings;
     lv_obj_t *radio;
     lv_obj_t *boot;
-    lv_obj_t *alarm_on_off;
     lv_obj_t *alarm_alarm_time;
     lv_obj_t *alarm_btn_hr_plus;
+    lv_obj_t *alarm_on_off;
     lv_obj_t *alarm_vol_up;
     lv_obj_t *alarm_vol_down;
     lv_obj_t *alarm_alarm_volume;
@@ -26,6 +39,10 @@ typedef struct _objects_t {
     lv_obj_t *main_snooze;
     lv_obj_t *main_alarm_set;
     lv_obj_t *main_radio_title;
+    lv_obj_t *main_alarm_level;
+    lv_obj_t *main_seconds;
+    lv_obj_t *main_snooze_symbol;
+    lv_obj_t *main_radio_button;
     lv_obj_t *snooze_snooze_time;
     lv_obj_t *snooze_btn_min_plus;
     lv_obj_t *snooze_min_plus;
@@ -40,15 +57,6 @@ typedef struct _objects_t {
 } objects_t;
 
 extern objects_t objects;
-
-enum ScreensEnum {
-    SCREEN_ID_ALARM = 1,
-    SCREEN_ID_MAIN = 2,
-    SCREEN_ID_SNOOZE = 3,
-    SCREEN_ID_SETTINGS = 4,
-    SCREEN_ID_RADIO = 5,
-    SCREEN_ID_BOOT = 6,
-};
 
 void create_screen_alarm();
 void tick_screen_alarm();
@@ -68,9 +76,10 @@ void tick_screen_radio();
 void create_screen_boot();
 void tick_screen_boot();
 
-void create_screens();
+void tick_screen_by_id(enum ScreensEnum screenId);
 void tick_screen(int screen_index);
 
+void create_screens();
 
 #ifdef __cplusplus
 }
