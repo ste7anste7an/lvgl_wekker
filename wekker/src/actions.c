@@ -1,9 +1,9 @@
+#include <stdio.h>
 #include "ui.h"
 #include "actions.h"
 #include "vars.h"
 //#include "WString.h"
 
-extern uint8_t alarm_indicator;
 extern uint8_t alarm_hours;
 extern uint8_t alarm_minutes;
 extern uint8_t alarm_volume;
@@ -14,6 +14,8 @@ extern uint8_t max_volume;
 extern uint8_t radio_station;
 extern uint8_t max_stations;
 extern bool alarm_off_pressed;
+extern bool alarm_snooze_pressed;
+extern bool radio_button_pressed;
 extern uint8_t alarm_volume;
 extern uint8_t radio_volume;
 
@@ -161,17 +163,21 @@ if (snooze_minutes<20) snooze_minutes++;
 
 }
 
-extern void action_alarm_on_off_action(lv_event_t * e){
-  alarm_indicator=! get_var_alarm_set();
-  set_var_alarm_indicator(alarm_indicator);
-  printf("alarm_indicator = %d\n",alarm_indicator);
-
-}
 
 
 void action_main_alarm_off(lv_event_t *e) {
     // TODO: Implement action main_alarm_off here
     alarm_off_pressed = true;
+}
+
+
+void action_main_radio_toggle(lv_event_t *e) {
+    radio_button_pressed = true;
+}
+
+
+void action_main_alarm_snooze(lv_event_t *e) {
+    alarm_snooze_pressed = true;
 }
 
 

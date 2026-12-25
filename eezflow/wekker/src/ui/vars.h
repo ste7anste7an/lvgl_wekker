@@ -10,8 +10,6 @@ extern "C" {
 
 // enum declarations
 
-
-
 // Flow global variables
 
 enum FlowGlobalVariables {
@@ -26,7 +24,11 @@ enum FlowGlobalVariables {
     FLOW_GLOBAL_VARIABLE_TEXT_ALARM_VOLUME = 8,
     FLOW_GLOBAL_VARIABLE_TEXT_RADIO_VOLUME = 9,
     FLOW_GLOBAL_VARIABLE_ALARM_INDICATOR = 10,
-    FLOW_GLOBAL_VARIABLE_TEXT_RADIO_TITLE = 11
+    FLOW_GLOBAL_VARIABLE_TEXT_RADIO_TITLE = 11,
+    FLOW_GLOBAL_VARIABLE_TEXT_ALARM_LEVEL = 12,
+    FLOW_GLOBAL_VARIABLE_TEXT_SECONDS = 13,
+    FLOW_GLOBAL_VARIABLE_SNOOZE_SYMBOL = 14,
+    FLOW_GLOBAL_VARIABLE_RADIO_ENABLED = 15
 };
 
 // Native global variables
@@ -55,7 +57,14 @@ extern bool get_var_alarm_indicator();
 extern void set_var_alarm_indicator(bool value);
 extern const char *get_var_text_radio_title();
 extern void set_var_text_radio_title(const char *value);
-
+extern const char *get_var_text_alarm_level();
+extern void set_var_text_alarm_level(const char *value);
+extern const char *get_var_text_seconds();
+extern void set_var_text_seconds(const char *value);
+extern const char *get_var_snooze_symbol();
+extern void set_var_snooze_symbol(const char *value);
+extern bool get_var_radio_enabled();
+extern void set_var_radio_enabled(bool value);
 
 #ifdef __cplusplus
 }

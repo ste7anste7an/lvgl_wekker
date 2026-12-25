@@ -32,7 +32,8 @@ extern void action_radio_vol_down_action(lv_event_t * e);
 extern void action_radio_station_prev_action(lv_event_t * e);
 extern void action_radio_station_next_action(lv_event_t * e);
 extern void action_main_alarm_off(lv_event_t * e);
-
+extern void action_main_alarm_snooze(lv_event_t * e);
+extern void action_main_radio_toggle(lv_event_t * e);
 
 #ifdef __cplusplus
 }
